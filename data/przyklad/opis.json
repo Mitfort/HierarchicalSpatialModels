@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "name": "przyklad",
+    "description": "Dane syntetyczne: hrabstwa, uran i układ pomiarów (hrabstwo, piętro) jak w Minnesocie, stężenia radonu wylosowane z modelu BYM2 o znanych parametrach (przyklad_prawda.json).",
+    "source": "generate_datasets.py"
+  },
+  "state": {
+    "code": "MN",
+    "name": "Minnesota",
+    "fips": "27"
+  },
+  "unit": "pCi/L",
+  "min_value": 0.1,
+  "action_level": 4.0,
+  "floor_levels": [
+    "piwnica",
+    "parter"
+  ]
+}
