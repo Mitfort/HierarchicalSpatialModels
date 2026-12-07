@@ -21,7 +21,7 @@ from etap2_laczenie import uruchom_etap2
 from etap3_uran_nachylenia import uruchom_etap3
 from etap4_predycja_ocena import uruchom_etap4
 from etap6_przestrzenny import uruchom_etap6
-
+from etap8_gp_decyzje import uruchom_etap8
 
 def rozwiaz_sciezke(sciezka_str: str) -> Path:
     """Szuka ścieżki względem bieżącego katalogu roboczego lub katalogu głównego projektu."""
@@ -69,9 +69,9 @@ def parsuj_argumenty() -> argparse.Namespace:
     parser.add_argument(
         "--etapy",
         nargs="+",
-        default=["1", "2", "3", "4", "6"],
-        choices=["1", "2", "3", "4", "6"],
-        help="Lista etapów do uruchomienia (np. '--etapy 1 2 3 4' lub '--etapy 6').",
+        default=["1", "2", "3", "4", "6", "8"],
+        choices=["1", "2", "3", "4", "6", "8"],
+        help="Lista etapów do uruchomienia (np. '--etapy 1 2 3 4 6 8' lub '--etapy 8').",
     )
     parser.add_argument(
         "--wyniki-dir",
@@ -108,6 +108,7 @@ def main() -> None:
     dir_etap3 = baza_wynikow / "etap3"
     dir_etap4 = baza_wynikow / "etap4"
     dir_etap6 = baza_wynikow / "etap6"
+    dir_etap8 = baza_wynikow / "etap8"
 
     etapy = set(args.etapy)
 
@@ -162,6 +163,17 @@ def main() -> None:
     print(f"Wszystkie wyniki, wykresy i mapy zapisano w: {baza_wynikow.resolve()}")
     print("=" * 84)
 
+    if "8" in etapy:
+        print("\n" + "#" * 84)
+        print(f"ETAP 8: Proces gaussowski (M6), 5-krotna CV i analiza decyzji ({nazwa_zestawu})")
+        print("#" * 84)
+        uruchom_etap8(
+            sciezka_zestawu,
+            katalog_etap2=dir_etap2,
+            katalog_etap3=dir_etap3,
+            katalog_etap6=dir_etap6,
+            katalog_wyjsciowy=dir_etap8,
+        )
 
 if __name__ == "__main__":
     main()
