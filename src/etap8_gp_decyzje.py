@@ -524,7 +524,12 @@ def przeprowadz_analize_decyzji(
         zrealizowane_straty: dict[str, np.ndarray] = {}
 
         for nazwa_m, idata_m in modele_wszystkie.items():
-            a_s = idata_m.posterior["a"].to_numpy().reshape(-1, n_counties)
+            if nazwa_m == "M0":
+                a_1d = idata_m.posterior["a"].to_numpy().reshape(-1)
+                a_s = np.repeat(a_1d[:, None], n_counties, axis=1)
+            else:
+                a_s = idata_m.posterior["a"].to_numpy().reshape(-1, n_counties)
+
             if "b" in idata_m.posterior:
                 b_s = idata_m.posterior["b"].to_numpy().reshape(-1, n_counties)
             else:
